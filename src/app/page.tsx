@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import Petalas from "./Petalas";
+import Categorias from "./Categorias";
 
 const WA = "https://wa.me/5511983392181";
 const zap = (t: string) => `${WA}?text=${encodeURIComponent(t)}`;
@@ -16,7 +17,6 @@ const CAPS = [
   ["02", "Crochê", "croche", "Uma agulha, um fio e o desenho que nasce ponto a ponto."],
   ["03", "Estilo Indiano", "indiano", "Cor, estampa e caimento leve em roupas artesanais."],
 ];
-const PEDIDOS = ["Malhas de tricô e crochê", "Roupas artesanais", "Estilo indiano", "Malharia", "Reforma de roupas", "Costura"];
 const DIAS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
 
 function agora() {
@@ -111,8 +111,8 @@ export default function Home() {
         .fromTo(".veu", { clipPath: "circle(0% at 68% 58%)" }, { clipPath: "circle(150% at 68% 58%)", duration: 2.2, ease: "power2.in" }, 8.3);
 
       gsap.timeline({ scrollTrigger: { trigger: ".manifesto", start: "top top", end: "+=150%", pin: true, scrub: true } })
-       .fromTo(".manifesto p i", { opacity: 0 }, { opacity: 1, stagger: 0.1, duration: 0.3 })
-       .to({}, { duration: 0.8 });
+        .fromTo(".manifesto p i", { opacity: 0 }, { opacity: 1, stagger: 0.1, duration: 0.3 })
+        .to({}, { duration: 0.8 });
 
       gsap.utils.toArray<HTMLElement>(".cap").forEach((el) => {
         gsap.fromTo(el.querySelector(".trama"), { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", ease: "none", scrollTrigger: { trigger: el, start: "top 85%", end: "top top", scrub: true } });
@@ -142,7 +142,7 @@ export default function Home() {
           <canvas ref={canvas} aria-hidden="true" />
           <div className="titulo">
             <h1>{["Feito à mão,", "ponto a ponto."].map((t) => <i key={t}><span>{t}</span></i>)}</h1>
-            <a className="botao" href={WA}>Encomendar pelo WhatsApp</a>
+            <a className="botao" href={WA} rel="noopener noreferrer">Encomendar pelo WhatsApp</a>
           </div>
           <div className="veu" />
         </section>
@@ -166,20 +166,7 @@ export default function Home() {
           ))}
 
           </div>
-          <section className="encomenda">
-            <h2>Sob encomenda</h2>
-            <p>Escolha por onde começar. Preço e prazo são combinados na conversa.</p>
-            <ul>
-              {PEDIDOS.map((s, i) => (
-                <li key={s}>
-                  <a href={zap(`Olá! Quero fazer um pedido: ${s}.`)}>
-                    <div className={`amostra ${["trico", "croche", "indiano"][i % 3]}`}><div className="trama" /></div>
-                    <span>{s}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <Categorias />
 
           <section className="onde">
             <div>
@@ -195,26 +182,27 @@ export default function Home() {
                 ))}
               </dl>
               <p>Avaliação 5,0 ★★★★★ (5 avaliações)</p>
-              <a className="botao" href={ROTA}>Como chegar</a>
+              <a className="botao" href={ROTA} rel="noopener noreferrer">Como chegar</a>
             </div>
             <iframe title="Mapa do ateliê" loading="lazy" src={`https://maps.google.com/maps?q=${encodeURIComponent(END)}&z=16&output=embed`} />
           </section>
 
           <section className="fim">
             <h2>Sua peça, feita só pra você.</h2>
-            <a className="botao" href={WA}>Chamar no WhatsApp</a>
+            <a className="botao" href={WA} rel="noopener noreferrer">Chamar no WhatsApp</a>
           </section>
         </div>
       </main>
       <footer>
         <b>Lica Designer’s</b>
         <p>Ateliê de Costura, com Maria Aparecida</p>
-        <p><a href={WA}>(11) 98339-2181</a> <a href="mailto:licadesigners@gmail.com">licadesigners@gmail.com</a> <a href="https://www.facebook.com/Licadesigner">Facebook</a></p>
+        <p><a href={WA} rel="noopener noreferrer">(11) 98339-2181</a> <a href="mailto:licadesigners@gmail.com">licadesigners@gmail.com</a> <a href="https://www.facebook.com/Licadesigner" rel="noopener noreferrer">Facebook</a></p>
+        <p><a href="/privacidade">Política de Privacidade</a> <a href="/termos">Termos de Encomenda</a></p>
       </footer>
       <nav className="barra">
-        <a href={WA}>WhatsApp</a>
+        <a href={WA} rel="noopener noreferrer">WhatsApp</a>
         <a href="tel:+5511983392181">Ligar</a>
-        <a href={ROTA}>Como chegar</a>
+        <a href={ROTA} rel="noopener noreferrer">Como chegar</a>
       </nav>
     </div>
   );

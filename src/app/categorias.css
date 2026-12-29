@@ -1,0 +1,46 @@
+.cats{position:relative;padding:16vh 0;overflow:hidden}
+.cats header{padding:0 10vw 8vh}
+.cat{display:grid;grid-template-columns:48vw 1fr;gap:5vw;align-items:center;margin-bottom:22vh}
+.cat figure{perspective:1100px;touch-action:pan-y;height:min(120svh,70vw)}
+.quadro{position:relative;height:100%;overflow:hidden;border-radius:0 24px 24px 0;background:#1a0204;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out;box-shadow:0 40px 80px -30px #3a070e99}
+.camada{position:absolute;inset:-6% 0}
+.camada img,.padrao{width:100%;height:100%;object-fit:cover;user-select:none}
+.padrao{position:relative;background:var(--fundo)}
+.brilho{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#fff4,#0000 45%);mix-blend-mode:soft-light}
+.ativo .brilho{opacity:1}
+.texto-cat{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding-right:6vw}
+.texto-cat b{font-size:3rem;color:var(--rubi)}
+.texto-cat h3{font:clamp(2.8rem,6vw,7.5rem)/1 "Bodoni Moda Variable",serif;color:var(--rubi);margin-left:-9vw;text-shadow:0 0 22px var(--rosa),0 0 10px var(--rosa),0 0 4px var(--rosa);pointer-events:none}
+.texto-cat p{font:italic 1.6rem/1.4 "Bodoni Moda Variable",serif}
+.faixa{position:relative;width:140px;height:14px;overflow:hidden;background:var(--fundo)}
+.faixa .trama{background-size:28px}
+.texto-cat ul{display:flex;flex-wrap:wrap;gap:8px}
+.texto-cat li{border:1px solid #9c0b1f66;border-radius:99px;padding:4px 14px;font-size:14px}
+.cat:nth-of-type(even) figure{order:2}
+.cat:nth-of-type(even){grid-template-columns:1fr 48vw}
+.cat:nth-of-type(even) .quadro{border-radius:24px 0 0 24px}
+.cat:nth-of-type(even) .texto-cat{padding:0 0 0 8vw}
+.cat:nth-of-type(even) h3{margin:0 -9vw 0 0;position:relative}
+@media(max-width:760px){
+ .cats header{padding:0 28px 6vh}
+ .cat,.cat:nth-of-type(even){grid-template-columns:1fr;gap:0;margin-bottom:14vh}
+ .cat figure{order:0!important;height:130vw}
+ .quadro,.cat:nth-of-type(even) .quadro{border-radius:0}
+ .texto-cat,.cat:nth-of-type(even) .texto-cat{padding:0 28px;transform:none!important}
+ .texto-cat h3,.cat:nth-of-type(even) h3{margin:-9vw 0 0;font-size:13vw}
+}
+.manifesto p{font-size:min(8vw,13vh)}
+.manifesto p i{font-style:normal}
+/* card menor e texto só na lateral */
+.cats .cat h3{margin:0;text-shadow:none}
+
+@media(min-width:761px){
+  .cats .cat{grid-template-columns:36vw 1fr;gap:6vw}
+  .cats .cat:nth-of-type(even){grid-template-columns:1fr 36vw}
+  .cats .cat figure{height:min(85svh,54vw);margin:0 0 0 6vw}
+  .cats .cat:nth-of-type(even) figure{margin:0 6vw 0 0}
+  .cats .cat .quadro{border-radius:24px}
+  .cats .cat .texto-cat{padding:0 6vw 0 0}
+  .cats .cat:nth-of-type(even) .texto-cat{padding:0 0 0 8vw}
+  .cats .cat h3{font-size:clamp(2.5rem,4.5vw,5.5rem)}
+}
